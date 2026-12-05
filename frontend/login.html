@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow - Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+        <h1>ExpenseFlow</h1>
+        <h2>Manage your money.<br>Build your future.</h2>
+        <p>Track your income, control your expenses and understand your spending habits.</p>
+    </div>
+
+    <div class="login-right">
+
+        <div class="login-box">
+            <h2>Welcome Back!</h2>
+            <p class="subtitle">Login to access your dashboard.</p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                    <span id="togglePassword">Show</span>
+                </div>
+
+                <button type="submit">Login</button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="signup.html">Sign Up</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="login.js"></script>
+
+</body>
+</html>

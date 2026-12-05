@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>ExpenseFlow</h2>
+    <p class="menu-title">MENU</p>
+    <a class="active" href="#">Dashboard</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#reports">Reports</a>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your financial overview.</p>
+        </div>
+        <span class="profile">My Account</span>
+    </header>
+
+    <!-- Dashboard Cards -->
+    <section class="cards">
+        <div class="card">
+            <p>Total Income</p>
+            <h2 id="income">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Expenses</p>
+            <h2 id="expense">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>Balance</p>
+            <h2 id="balance">₹0</h2>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content">
+
+        <!-- Add Transaction Form -->
+        <div class="panel">
+            <h2>Add Transaction</h2>
+
+            <form id="expenseForm">
+
+                <input type="hidden" id="editId">
+
+                <label>Transaction Type</label>
+                <select id="type" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label>Title</label>
+                <input type="text" id="title"
+                    placeholder="Enter title" required>
+
+                <label>Amount (₹)</label>
+                <input type="number" id="amount"
+                    placeholder="Enter amount"
+                    min="0.01" step="0.01" required>
+
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit" id="submitBtn">
+                    Add Expense
+                </button>
+
+                <button type="button" id="cancelBtn"
+                    class="cancel" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+        </div>
+
+        <!-- AI Spending Insights -->
+        <section class="panel" id="ai-insights">
+            <h2>✨ AI Spending Insights</h2>
+
+            <p class="insight-subtitle">
+                Understand your spending habits and discover ways to save.
+            </p>
+
+            <button onclick="generateInsights()">
+                Generate Insights
+            </button>
+
+            <div id="insightsResult">
+                <p>Your spending insights will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Expense Categories Chart -->
+        <div class="panel">
+            <h2>Expense Categories</h2>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Recent Transactions -->
+    <h2>Recent Transactions</h2>
+<button onclick="clearAllTransactions()">Clear All</button>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="expenseList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Expense Overview -->
+    <section class="panel" id="reports">
+        <h2>Expense Overview</h2>
+        <canvas id="overviewChart"></canvas>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
